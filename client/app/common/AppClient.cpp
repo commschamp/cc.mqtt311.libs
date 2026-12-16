@@ -275,9 +275,19 @@ bool AppClient::sendConnect(CC_Mqtt311ConnectHandle connect)
     return true;
 }
 
-std::ostream& AppClient::logError()
+std::ostream& AppClient::logError() const
 {
-    return std::cerr << "ERROR: ";
+    return std::cerr << "[ERROR]: " << logPrefixImpl();
+}
+
+std::ostream& AppClient::logInfo() const
+{
+    return std::cout << "[INFO]: "<< logPrefixImpl();
+}
+
+std::ostream& AppClient::logDebug() const
+{
+    return std::cout << "[DEBUG]: "<< logPrefixImpl();
 }
 
 void AppClient::doTerminate(int result)
@@ -406,6 +416,11 @@ void AppClient::connectCompleteImpl(CC_Mqtt311AsyncOpStatus status, const CC_Mqt
     } while (false);
 
     doTerminate();
+}
+
+std::string AppClient::logPrefixImpl() const
+{
+    return std::string();
 }
 
 std::vector<std::uint8_t> AppClient::parseBinaryData(const std::string& val)
@@ -553,9 +568,9 @@ void AppClient::messageReceivedCb(void* data, const CC_Mqtt311MessageInfo* info)
     asThis(data)->messageReceivedImpl(info);
 }
 
-void AppClient::logMessageCb([[maybe_unused]] void* data, const char* msg)
+void AppClient::logMessageCb(void* data, const char* msg)
 {
-    logError() << msg << std::endl;
+    asThis(data)->logError() << msg << std::endl;
 }
 
 void AppClient::nextTickProgramCb(void* data, unsigned duration)

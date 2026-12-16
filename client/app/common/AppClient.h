@@ -66,7 +66,9 @@ protected:
 
     bool sendConnect(CC_Mqtt311ConnectHandle connect);
 
-    static std::ostream& logError();
+    std::ostream& logError() const;
+    std::ostream& logInfo() const;
+    std::ostream& logDebug() const;
 
     void doTerminate(int result = 1);
     void doComplete();
@@ -76,6 +78,7 @@ protected:
     virtual void brokerDisconnectedImpl(CC_Mqtt311BrokerDisconnectReason reason);
     virtual void messageReceivedImpl(const CC_Mqtt311MessageInfo* info);
     virtual void connectCompleteImpl(CC_Mqtt311AsyncOpStatus status, const CC_Mqtt311ConnectResponse* response);
+    virtual std::string logPrefixImpl() const;
 
     static std::vector<std::uint8_t> parseBinaryData(const std::string& val);
 
