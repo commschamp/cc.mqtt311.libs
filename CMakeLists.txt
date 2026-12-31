@@ -3,7 +3,7 @@ project ("cc_mqtt311_libs")
 
 # Options
 option (CC_MQTT311_CLIENT_DEFAULT_LIB "Build and install default variant of MQTT311 client library" ON)
-option (CC_MQTT311_CLIENT_LIB_FORCE_PIC "Force Position Independent Code (PIC) when compiling client library(ies)" OFF)
+option (CC_MQTT311_CLIENT_LIB_FORCE_PIC "Force Position Independent Code (PIC) when compiling client library(ies)" ON)
 option (CC_MQTT311_CLIENT_APPS "Build and install client applications" ${CC_MQTT311_CLIENT_DEFAULT_LIB})
 option (CC_MQTT311_CLIENT_APPS_WITH_OPENSSL "Allow OpenSSL based functionality when building apps" ON)
 option (CC_MQTT311_CLIENT_AFL_FUZZ "Build and install client AFL++ fuzzing application" OFF)
