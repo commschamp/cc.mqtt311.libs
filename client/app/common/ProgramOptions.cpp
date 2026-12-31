@@ -22,6 +22,8 @@ void ProgramOptions::addCommon()
     opts.add_options()
         ("help,h", "Display help message")
         ("verbose,v", "Verbose output")
+        ("limited", "Limited output.")
+        ("debug,d",  po::value<unsigned>()->default_value(0), "Debug output level.")
     ;
 
     m_desc.add(opts);
@@ -122,6 +124,16 @@ bool ProgramOptions::helpRequested() const
 bool ProgramOptions::verbose() const
 {
     return m_vm.count("verbose") > 0U;
+}
+
+bool ProgramOptions::limited() const
+{
+    return (!verbose()) && m_vm.count("limited") > 0U;
+}
+
+unsigned ProgramOptions::debugLevel() const
+{
+    return m_vm["debug"].as<unsigned>();
 }
 
 ProgramOptions::ConnectionType ProgramOptions::connectionType() const

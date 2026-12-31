@@ -53,6 +53,7 @@ void KeepAliveOp::handle([[maybe_unused]] PingrespMsg& msg)
 
 void KeepAliveOp::handle([[maybe_unused]] ProtMessage& msg)
 {
+    m_respTimer.cancel();
     restartRecvTimer();
 }
 

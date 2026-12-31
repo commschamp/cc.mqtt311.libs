@@ -25,6 +25,7 @@ public:
 
 protected:
     virtual void brokerConnectedImpl() override;
+
 private:
     void publishCompleteInternal(CC_Mqtt311PublishHandle handle, CC_Mqtt311AsyncOpStatus status);
 
